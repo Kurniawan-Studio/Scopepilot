@@ -10,7 +10,6 @@ import {
   FileCheck2,
   FolderKanban,
   Gauge,
-  Globe2,
   LockKeyhole,
   MessageSquareText,
   Sparkles,
@@ -20,7 +19,6 @@ import {
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
 
 const features = [
   {
@@ -159,76 +157,53 @@ export default function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <Check className="size-4 text-emerald-600" />
-                  Siap deploy ke Vercel
+                  Data workspace tetap milikmu
                 </span>
               </div>
             </div>
 
             <div className="relative">
               <div className="absolute -inset-3 rounded-2xl border border-pine-200/70" />
-              <div className="relative rounded-xl border border-border bg-card p-4 shadow-lg shadow-pine-950/[0.06] sm:p-5">
-                <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
-                  <div>
-                    <p className="text-xs font-medium text-muted-foreground">Proyek aktif</p>
-                    <p className="mt-0.5 text-sm font-semibold">Website Redesign — Nara Studio</p>
-                  </div>
-                  <Badge variant="success">Aktif</Badge>
-                </div>
-
-                <div className="mt-4 grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-muted/70 p-3">
-                    <p className="text-[11px] text-muted-foreground">Nilai proyek</p>
-                    <p className="mt-1 text-sm font-semibold">Rp 18.500.000</p>
-                  </div>
-                  <div className="rounded-xl bg-muted/70 p-3">
-                    <p className="text-[11px] text-muted-foreground">Revisi terpakai</p>
-                    <p className="mt-1 text-sm font-semibold">2 / 3</p>
-                  </div>
-                </div>
-
-                <div className="mt-4">
-                  <div className="mb-1.5 flex items-center justify-between text-xs">
-                    <span className="text-muted-foreground">Progress</span>
-                    <span className="font-medium">72%</span>
-                  </div>
-                  <Progress value={72} />
-                </div>
-
-                <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/80 p-3.5">
-                  <div className="flex items-start gap-3">
-                    <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
-                      <TriangleAlert className="size-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-xs font-semibold text-amber-950">
-                          Permintaan baru terdeteksi
+              <div className="relative rounded-xl border border-border bg-card p-5 shadow-lg shadow-pine-950/[0.06] sm:p-6">
+                <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Prinsip kerja
+                </p>
+                <div className="mt-4 space-y-3">
+                  {[
+                    {
+                      icon: FileCheck2,
+                      title: "Kesepakatan tertulis",
+                      description:
+                        "Deliverable, harga, dan batas revisi tercatat dalam satu scope.",
+                    },
+                    {
+                      icon: MessageSquareText,
+                      title: "Permintaan terklasifikasi",
+                      description:
+                        "Setiap revisi atau pekerjaan tambahan dibandingkan dengan scope.",
+                    },
+                    {
+                      icon: BadgeCheck,
+                      title: "Persetujuan tercatat",
+                      description:
+                        "Klien menyetujui lewat portal, lengkap dengan jejak aktivitas.",
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.title}
+                      className="flex gap-3 rounded-xl border border-border bg-background p-3.5"
+                    >
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-pine-50 text-pine-600">
+                        <item.icon className="size-4" />
+                      </span>
+                      <div>
+                        <p className="text-sm font-medium">{item.title}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                          {item.description}
                         </p>
-                        <Badge variant="danger">Di luar scope</Badge>
                       </div>
-                      <p className="mt-1 text-xs leading-relaxed text-amber-800">
-                        “Tambah halaman pricing dan integrasi payment gateway.”
-                      </p>
-                      <p className="mt-2 text-[11px] font-medium text-amber-900">
-                        Rekomendasi: buat change request + Rp 4.500.000, +5 hari.
-                      </p>
                     </div>
-                  </div>
-                </div>
-
-                <div className="mt-4 flex items-center justify-between rounded-xl border border-border p-3">
-                  <div className="flex items-center gap-2 text-xs">
-                    <span className="inline-flex size-7 items-center justify-center rounded-full bg-pine-100 text-[10px] font-semibold text-pine-700">
-                      NS
-                    </span>
-                    <div>
-                      <p className="font-medium">Nara Studio</p>
-                      <p className="text-[11px] text-muted-foreground">Menunggu persetujuan</p>
-                    </div>
-                  </div>
-                  <Button size="sm" variant="outline">
-                    Review
-                  </Button>
+                  ))}
                 </div>
               </div>
             </div>
@@ -238,17 +213,13 @@ export default function HomePage() {
         <section className="border-y border-border bg-card/60">
           <div className="container-page grid gap-6 py-8 sm:grid-cols-3">
             {[
-              { value: "3×", label: "lebih cepat menyusun change request" },
-              { value: "100%", label: "riwayat revisi dan persetujuan tercatat" },
-              { value: "0", label: "akun klien yang perlu dibuat" },
-            ].map((stat) => (
-              <div key={stat.label} className="flex items-baseline gap-3">
-                <span className="text-3xl font-semibold tracking-tight text-pine-600">
-                  {stat.value}
-                </span>
-                <span className="max-w-[16rem] text-sm text-muted-foreground">
-                  {stat.label}
-                </span>
+              "Kesepakatan terdokumentasi",
+              "Revisi tidak lagi kabur",
+              "Klien cukup satu link",
+            ].map((item) => (
+              <div key={item} className="flex items-center gap-3 text-sm">
+                <Check className="size-4 shrink-0 text-pine-600" />
+                <span className="text-muted-foreground">{item}</span>
               </div>
             ))}
           </div>
@@ -316,38 +287,32 @@ export default function HomePage() {
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <div className="flex items-center gap-2 text-sm font-medium">
-                  <Bot className="size-4 text-pine-300" />
-                  Analisis permintaan
-                </div>
-                <Badge variant="danger">High risk</Badge>
+              <div className="flex items-center gap-2 border-b border-white/10 pb-4 text-sm font-medium">
+                <Bot className="size-4 text-pine-300" />
+                Klasifikasi permintaan
               </div>
-              <div className="mt-4 space-y-4 text-sm">
-                <div>
-                  <p className="text-xs uppercase tracking-wide text-white/40">Permintaan klien</p>
-                  <p className="mt-1.5 rounded-lg bg-white/5 p-3 text-white/80">
-                    “Bisa tambah halaman blog dan dashboard analytics? Sekalian
-                    integrasi dengan payment gateway ya.”
-                  </p>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-lg bg-white/5 p-3">
-                    <p className="text-xs text-white/40">Verdict</p>
-                    <p className="mt-1 font-medium text-red-300">Di luar scope</p>
+              <div className="mt-4 grid gap-2">
+                {[
+                  {
+                    label: "Masuk scope",
+                    description: "Dikerjakan sebagai revisi yang termasuk paket.",
+                  },
+                  {
+                    label: "Di luar scope",
+                    description: "Diajukan sebagai change request berbayar.",
+                  },
+                  {
+                    label: "Perlu klarifikasi",
+                    description: "Detail diminta sebelum keputusan diambil.",
+                  },
+                ].map((item) => (
+                  <div key={item.label} className="rounded-xl bg-white/5 p-3.5">
+                    <p className="text-sm font-medium text-white">{item.label}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-white/60">
+                      {item.description}
+                    </p>
                   </div>
-                  <div className="rounded-lg bg-white/5 p-3">
-                    <p className="text-xs text-white/40">Estimasi tambahan</p>
-                    <p className="mt-1 font-medium">Rp 8.500.000</p>
-                  </div>
-                </div>
-                <div className="rounded-lg border border-emerald-400/20 bg-emerald-400/10 p-3 text-emerald-200">
-                  <p className="text-xs font-semibold">Rekomendasi</p>
-                  <p className="mt-1 text-xs leading-relaxed text-emerald-100/80">
-                    Kirim change request terpisah, tambahkan 10 hari kerja, dan minta
-                    persetujuan klien sebelum mulai.
-                  </p>
-                </div>
+                ))}
               </div>
             </div>
           </div>
@@ -355,53 +320,7 @@ export default function HomePage() {
 
         <section className="container-page py-20">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <div className="order-2 lg:order-1">
-              <div className="rounded-2xl border border-border bg-card p-5 shadow-xl">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Globe2 className="size-4 text-pine-600" />
-                    <p className="text-sm font-semibold">Portal klien</p>
-                  </div>
-                  <Badge variant="outline">scopepilot.app/portal/••••</Badge>
-                </div>
-                <div className="mt-5 rounded-xl border border-border p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="text-xs text-muted-foreground">Website Redesign</p>
-                      <p className="mt-1 text-sm font-semibold">Nara Studio</p>
-                    </div>
-                    <Badge variant="success">Disetujui</Badge>
-                  </div>
-                  <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                    {[
-                      { label: "Nilai", value: "Rp 18,5 jt" },
-                      { label: "Revisi", value: "2 / 3" },
-                      { label: "Deadline", value: "12 Des" },
-                    ].map((item) => (
-                      <div key={item.label} className="rounded-lg bg-muted p-2.5">
-                        <p className="text-[10px] text-muted-foreground">{item.label}</p>
-                        <p className="mt-0.5 text-xs font-semibold">{item.value}</p>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-4 space-y-2">
-                    <div className="flex items-center justify-between rounded-lg border border-border px-3 py-2 text-xs">
-                      <span>Revisi hero section</span>
-                      <Badge variant="info">Dikerjakan</Badge>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg border border-border px-3 py-2 text-xs">
-                      <span>Tambah halaman pricing</span>
-                      <Badge variant="warning">Menunggu approval</Badge>
-                    </div>
-                  </div>
-                  <Button className="mt-4 w-full" size="sm">
-                    Setujui change request
-                  </Button>
-                </div>
-              </div>
-            </div>
-
-            <div className="order-1 lg:order-2">
+            <div>
               <Badge variant="secondary">Klien tetap tenang</Badge>
               <h2 className="font-display mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
                 Satu link. Semua yang perlu klien lihat.
@@ -424,6 +343,25 @@ export default function HomePage() {
                   >
                     <item.icon className="size-4 text-pine-600" />
                     {item.text}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                Yang bisa dilakukan klien
+              </p>
+              <div className="mt-4 space-y-3">
+                {[
+                  "Melihat scope dan nilai kesepakatan yang disetujui",
+                  "Mengirim revisi lengkap dengan catatan dan lampiran",
+                  "Menyetujui atau menolak change request",
+                  "Memantau progres tanpa perlu login",
+                ].map((item) => (
+                  <div key={item} className="flex items-start gap-3 text-sm">
+                    <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+                    <span className="text-muted-foreground">{item}</span>
                   </div>
                 ))}
               </div>
@@ -538,9 +476,6 @@ export default function HomePage() {
             <Link href="/register" className="hover:text-foreground">
               Daftar
             </Link>
-            <a href="mailto:hello@scopepilot.app" className="hover:text-foreground">
-              Kontak
-            </a>
           </div>
         </div>
       </footer>
